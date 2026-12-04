@@ -3,9 +3,9 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { createRoom } from './scene/room.js';
 import { renderFurniture } from './scene/furniture3D.js';
 import sampleLayout from '../sample-layout.json';
-
+import { validateLayout } from './algorithms/validateLayout.js';
 const layout = structuredClone(sampleLayout);
-const conflictIds = [];
+
 
 const furniturePresets = {
   bed: { label: 'Bed', width: 1, depth: 2, height: 0.5 },
@@ -184,10 +184,20 @@ function finishEditing() {
 }
 
 function refreshFurniture() {
-  renderFurniture(scene, layout.furniture, conflictIds);
-  list.replaceChildren();
+    const validationResult = validateLayout(layout);
 
-  for (const item of layout.furniture) {
+    renderFurniture(
+        scene,
+        layout.furniture,
+        validationResult.conflictIds
+    );
+
+    console.log("Validation Result:", validationResult);
+    console.table(validationResult.summary);
+
+    list.replaceChildren();
+
+    for (const item of layout.furniture) {
     const row = document.createElement('li');
 
     const label = document.createElement('span');
