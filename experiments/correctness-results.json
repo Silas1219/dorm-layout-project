@@ -1,0 +1,680 @@
+{
+  "nodeVersion": "v24.14.0",
+  "timestamp": "2026-12-04T04:38:02.114Z",
+  "scenarioCount": 20,
+  "passedCount": 20,
+  "accuracy": 100,
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "Empty room",
+      "furniture": [],
+      "expected": []
+    },
+    {
+      "id": "S02",
+      "name": "Single valid furniture",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0,
+          "z": 0,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "S03",
+      "name": "Separated furniture",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": -1,
+          "z": 1,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        },
+        {
+          "id": "B",
+          "type": "desk",
+          "x": 1,
+          "z": 1,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "S04",
+      "name": "Edge touching",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": -0.5,
+          "z": 0,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        },
+        {
+          "id": "B",
+          "type": "desk",
+          "x": 0.5,
+          "z": 0,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "S05",
+      "name": "Corner touching",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": -0.5,
+          "z": -0.5,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        },
+        {
+          "id": "B",
+          "type": "desk",
+          "x": 0.5,
+          "z": 0.5,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "S06",
+      "name": "Partial overlap",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0,
+          "z": 0,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        },
+        {
+          "id": "B",
+          "type": "desk",
+          "x": 0.9,
+          "z": 0,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": [
+        "C:A:B"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "Complete overlap",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0,
+          "z": 0,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        },
+        {
+          "id": "B",
+          "type": "desk",
+          "x": 0,
+          "z": 0,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": [
+        "C:A:B"
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "Furniture containment",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0,
+          "z": 0,
+          "width": 2,
+          "depth": 2,
+          "height": 0.75,
+          "rotation": 0
+        },
+        {
+          "id": "B",
+          "type": "desk",
+          "x": 0,
+          "z": 0,
+          "width": 0.5,
+          "depth": 0.5,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": [
+        "C:A:B"
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "Before rotation",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0,
+          "z": 0,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        },
+        {
+          "id": "B",
+          "type": "desk",
+          "x": 0.9,
+          "z": 0,
+          "width": 0.4,
+          "depth": 1.4,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "S10",
+      "name": "Collision after rotation",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0,
+          "z": 0,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        },
+        {
+          "id": "B",
+          "type": "desk",
+          "x": 0.9,
+          "z": 0,
+          "width": 0.4,
+          "depth": 1.4,
+          "height": 0.75,
+          "rotation": 90
+        }
+      ],
+      "expected": [
+        "C:A:B"
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "Right boundary violation",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 1.8,
+          "z": 0,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": [
+        "B:A:right"
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "Left boundary violation",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": -1.8,
+          "z": 0,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": [
+        "B:A:left"
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "Front boundary violation",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0,
+          "z": 2.2,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": [
+        "B:A:front"
+      ]
+    },
+    {
+      "id": "S14",
+      "name": "Back boundary violation",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 1.2,
+          "z": -2.2,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": [
+        "B:A:back"
+      ]
+    },
+    {
+      "id": "S15",
+      "name": "Wall touching",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 1.5,
+          "z": 2,
+          "width": 1,
+          "depth": 1,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "S16",
+      "name": "Furniture inside corridor",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0,
+          "z": -2,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": [
+        "P:A:entrance"
+      ]
+    },
+    {
+      "id": "S17",
+      "name": "Partial corridor occupation",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0.6,
+          "z": -2,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": [
+        "P:A:entrance"
+      ]
+    },
+    {
+      "id": "S18",
+      "name": "Corridor edge touching",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0.75,
+          "z": -2,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": []
+    },
+    {
+      "id": "S19",
+      "name": "Boundary and corridor conflicts",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0,
+          "z": -2.4,
+          "width": 0.6,
+          "depth": 0.6,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": [
+        "B:A:back",
+        "P:A:entrance"
+      ]
+    },
+    {
+      "id": "S20",
+      "name": "All three conflict types",
+      "furniture": [
+        {
+          "id": "A",
+          "type": "desk",
+          "x": 0,
+          "z": -1.8,
+          "width": 0.4,
+          "depth": 0.4,
+          "height": 0.75,
+          "rotation": 0
+        },
+        {
+          "id": "B",
+          "type": "desk",
+          "x": 0,
+          "z": -2.3,
+          "width": 0.6,
+          "depth": 0.8,
+          "height": 0.75,
+          "rotation": 0
+        }
+      ],
+      "expected": [
+        "C:A:B",
+        "B:B:back",
+        "P:A:entrance",
+        "P:B:entrance"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "ID": "S01",
+      "Scenario": "Empty room",
+      "Expected": "None",
+      "Actual": "None",
+      "ExpectedInvalid": false,
+      "BaselineInvalid": false,
+      "ProposedInvalid": false,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S02",
+      "Scenario": "Single valid furniture",
+      "Expected": "None",
+      "Actual": "None",
+      "ExpectedInvalid": false,
+      "BaselineInvalid": false,
+      "ProposedInvalid": false,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S03",
+      "Scenario": "Separated furniture",
+      "Expected": "None",
+      "Actual": "None",
+      "ExpectedInvalid": false,
+      "BaselineInvalid": false,
+      "ProposedInvalid": false,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S04",
+      "Scenario": "Edge touching",
+      "Expected": "None",
+      "Actual": "None",
+      "ExpectedInvalid": false,
+      "BaselineInvalid": false,
+      "ProposedInvalid": false,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S05",
+      "Scenario": "Corner touching",
+      "Expected": "None",
+      "Actual": "None",
+      "ExpectedInvalid": false,
+      "BaselineInvalid": false,
+      "ProposedInvalid": false,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S06",
+      "Scenario": "Partial overlap",
+      "Expected": "C:A:B",
+      "Actual": "C:A:B",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": true,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S07",
+      "Scenario": "Complete overlap",
+      "Expected": "C:A:B",
+      "Actual": "C:A:B",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": true,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S08",
+      "Scenario": "Furniture containment",
+      "Expected": "C:A:B",
+      "Actual": "C:A:B",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": true,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S09",
+      "Scenario": "Before rotation",
+      "Expected": "None",
+      "Actual": "None",
+      "ExpectedInvalid": false,
+      "BaselineInvalid": false,
+      "ProposedInvalid": false,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S10",
+      "Scenario": "Collision after rotation",
+      "Expected": "C:A:B",
+      "Actual": "C:A:B",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": true,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S11",
+      "Scenario": "Right boundary violation",
+      "Expected": "B:A:right",
+      "Actual": "B:A:right",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": false,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S12",
+      "Scenario": "Left boundary violation",
+      "Expected": "B:A:left",
+      "Actual": "B:A:left",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": false,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S13",
+      "Scenario": "Front boundary violation",
+      "Expected": "B:A:front",
+      "Actual": "B:A:front",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": false,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S14",
+      "Scenario": "Back boundary violation",
+      "Expected": "B:A:back",
+      "Actual": "B:A:back",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": false,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S15",
+      "Scenario": "Wall touching",
+      "Expected": "None",
+      "Actual": "None",
+      "ExpectedInvalid": false,
+      "BaselineInvalid": false,
+      "ProposedInvalid": false,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S16",
+      "Scenario": "Furniture inside corridor",
+      "Expected": "P:A:entrance",
+      "Actual": "P:A:entrance",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": false,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S17",
+      "Scenario": "Partial corridor occupation",
+      "Expected": "P:A:entrance",
+      "Actual": "P:A:entrance",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": false,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S18",
+      "Scenario": "Corridor edge touching",
+      "Expected": "None",
+      "Actual": "None",
+      "ExpectedInvalid": false,
+      "BaselineInvalid": false,
+      "ProposedInvalid": false,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S19",
+      "Scenario": "Boundary and corridor conflicts",
+      "Expected": "B:A:back, P:A:entrance",
+      "Actual": "B:A:back, P:A:entrance",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": false,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    },
+    {
+      "ID": "S20",
+      "Scenario": "All three conflict types",
+      "Expected": "C:A:B, B:B:back, P:A:entrance, P:B:entrance",
+      "Actual": "C:A:B, B:B:back, P:A:entrance, P:B:entrance",
+      "ExpectedInvalid": true,
+      "BaselineInvalid": true,
+      "ProposedInvalid": true,
+      "Result": "PASS"
+    }
+  ],
+  "comparison": [
+    {
+      "Method": "Collision-only baseline",
+      "TP": 5,
+      "TN": 8,
+      "FP": 0,
+      "FN": 7,
+      "Accuracy": 65,
+      "Precision": 100,
+      "Recall": 41.66666666666667
+    },
+    {
+      "Method": "Proposed complete validation",
+      "TP": 12,
+      "TN": 8,
+      "FP": 0,
+      "FN": 0,
+      "Accuracy": 100,
+      "Precision": 100,
+      "Recall": 100
+    }
+  ]
+}
