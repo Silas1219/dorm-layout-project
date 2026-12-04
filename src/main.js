@@ -1,7 +1,11 @@
+import {
+    validateLayout
+} from "./algorithms/validateLayout.js";
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { createRoom } from './scene/room.js';
 import { renderFurniture } from './scene/furniture3D.js';
+
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xf0f0f0);
@@ -29,7 +33,20 @@ const layout = {
   ]
 };
 
-const conflictIds = []; 
+// 1. Furniture-to-furniture collision detection
+const validationResult = validateLayout(layout);
+
+const conflictIds = validationResult.conflictIds;
+
+
+
+console.log("Validation Result:", validationResult);
+
+console.log("Layout Status:", validationResult.isValid);
+
+console.table(validationResult.summary);
+
+console.table(validationResult.allConflicts);
 createRoom(scene, layout.room);
 renderFurniture(scene, layout.furniture, conflictIds);
 
