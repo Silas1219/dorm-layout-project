@@ -1,0 +1,226 @@
+{
+  "environment": {
+    "timestamp": "2026-12-04T04:38:13.102Z",
+    "nodeVersion": "v24.14.0",
+    "platform": "win32",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics      ",
+    "logicalCores": 16,
+    "memoryGB": 15.29,
+    "warmup": 100,
+    "iterations": 100,
+    "batches": 7
+  },
+  "results": [
+    {
+      "layout": "sparse",
+      "furnitureCount": 10,
+      "corridorCount": 2,
+      "pairChecks": 45,
+      "meanMs": 0.03450657142857143,
+      "medianMs": 0.035190000000000055,
+      "minBatchMeanMs": 0.025061000000000035,
+      "maxBatchMeanMs": 0.039462000000000046,
+      "collisionCount": 0,
+      "totalConflicts": 0,
+      "batchTimes": [
+        0.037224999999999966,
+        0.039462000000000046,
+        0.03930499999999995,
+        0.031376999999999954,
+        0.03392600000000002,
+        0.025061000000000035,
+        0.035190000000000055
+      ]
+    },
+    {
+      "layout": "sparse",
+      "furnitureCount": 30,
+      "corridorCount": 2,
+      "pairChecks": 435,
+      "meanMs": 0.049192857142857135,
+      "medianMs": 0.044337999999999905,
+      "minBatchMeanMs": 0.03910600000000017,
+      "maxBatchMeanMs": 0.07900300000000002,
+      "collisionCount": 0,
+      "totalConflicts": 0,
+      "batchTimes": [
+        0.07900300000000002,
+        0.043695999999999915,
+        0.04605500000000006,
+        0.044337999999999905,
+        0.041462999999999965,
+        0.03910600000000017,
+        0.05068899999999985
+      ]
+    },
+    {
+      "layout": "sparse",
+      "furnitureCount": 50,
+      "corridorCount": 2,
+      "pairChecks": 1225,
+      "meanMs": 0.06251871428571434,
+      "medianMs": 0.05737700000000018,
+      "minBatchMeanMs": 0.04540300000000002,
+      "maxBatchMeanMs": 0.08011600000000016,
+      "collisionCount": 0,
+      "totalConflicts": 0,
+      "batchTimes": [
+        0.08011600000000016,
+        0.06915600000000012,
+        0.05737700000000018,
+        0.0572829999999999,
+        0.05614399999999989,
+        0.04540300000000002,
+        0.0721520000000001
+      ]
+    },
+    {
+      "layout": "sparse",
+      "furnitureCount": 100,
+      "corridorCount": 2,
+      "pairChecks": 4950,
+      "meanMs": 0.08781100000000001,
+      "medianMs": 0.08935400000000016,
+      "minBatchMeanMs": 0.08431399999999996,
+      "maxBatchMeanMs": 0.09184599999999989,
+      "collisionCount": 0,
+      "totalConflicts": 0,
+      "batchTimes": [
+        0.08943400000000025,
+        0.08935400000000016,
+        0.08476400000000012,
+        0.09054899999999975,
+        0.08441599999999994,
+        0.09184599999999989,
+        0.08431399999999996
+      ]
+    },
+    {
+      "layout": "sparse",
+      "furnitureCount": 200,
+      "corridorCount": 2,
+      "pairChecks": 19900,
+      "meanMs": 0.2733802857142858,
+      "medianMs": 0.2598860000000002,
+      "minBatchMeanMs": 0.24164800000000014,
+      "maxBatchMeanMs": 0.3307240000000002,
+      "collisionCount": 0,
+      "totalConflicts": 0,
+      "batchTimes": [
+        0.25671400000000005,
+        0.2647879999999998,
+        0.2505540000000002,
+        0.24164800000000014,
+        0.30934799999999996,
+        0.3307240000000002,
+        0.2598860000000002
+      ]
+    },
+    {
+      "layout": "dense",
+      "furnitureCount": 10,
+      "corridorCount": 2,
+      "pairChecks": 45,
+      "meanMs": 0.024476714285714414,
+      "medianMs": 0.016831000000000245,
+      "minBatchMeanMs": 0.014662999999999897,
+      "maxBatchMeanMs": 0.038573999999999845,
+      "collisionCount": 45,
+      "totalConflicts": 45,
+      "batchTimes": [
+        0.016831000000000245,
+        0.016729000000000268,
+        0.014662999999999897,
+        0.016183000000000333,
+        0.03222100000000012,
+        0.036136000000000196,
+        0.038573999999999845
+      ]
+    },
+    {
+      "layout": "dense",
+      "furnitureCount": 30,
+      "corridorCount": 2,
+      "pairChecks": 435,
+      "meanMs": 0.07670785714285687,
+      "medianMs": 0.07080500000000028,
+      "minBatchMeanMs": 0.06587400000000003,
+      "maxBatchMeanMs": 0.1037149999999997,
+      "collisionCount": 376,
+      "totalConflicts": 376,
+      "batchTimes": [
+        0.06587400000000003,
+        0.08107899999999972,
+        0.1037149999999997,
+        0.07080500000000028,
+        0.06610899999999902,
+        0.08333899999999972,
+        0.06603399999999965
+      ]
+    },
+    {
+      "layout": "dense",
+      "furnitureCount": 50,
+      "corridorCount": 2,
+      "pairChecks": 1225,
+      "meanMs": 0.14256657142857113,
+      "medianMs": 0.13173,
+      "minBatchMeanMs": 0.11829799999999978,
+      "maxBatchMeanMs": 0.18496999999999958,
+      "collisionCount": 802,
+      "totalConflicts": 802,
+      "batchTimes": [
+        0.18496999999999958,
+        0.16227699999999914,
+        0.1275909999999999,
+        0.11829799999999978,
+        0.13173,
+        0.146164,
+        0.12693599999999947
+      ]
+    },
+    {
+      "layout": "dense",
+      "furnitureCount": 100,
+      "corridorCount": 2,
+      "pairChecks": 4950,
+      "meanMs": 0.33460885714285693,
+      "medianMs": 0.3125969999999995,
+      "minBatchMeanMs": 0.30294099999999957,
+      "maxBatchMeanMs": 0.3947829999999999,
+      "collisionCount": 2076,
+      "totalConflicts": 2076,
+      "batchTimes": [
+        0.3913429999999994,
+        0.3125969999999995,
+        0.30294099999999957,
+        0.310752,
+        0.32252899999999957,
+        0.30731700000000045,
+        0.3947829999999999
+      ]
+    },
+    {
+      "layout": "dense",
+      "furnitureCount": 200,
+      "corridorCount": 2,
+      "pairChecks": 19900,
+      "meanMs": 1.0997395714285711,
+      "medianMs": 1.0833989999999993,
+      "minBatchMeanMs": 0.854194,
+      "maxBatchMeanMs": 1.4037950000000001,
+      "collisionCount": 5039,
+      "totalConflicts": 5039,
+      "batchTimes": [
+        0.9181130000000007,
+        0.854194,
+        1.0833989999999993,
+        1.202652999999998,
+        1.4037950000000001,
+        1.268243,
+        0.9677800000000002
+      ]
+    }
+  ]
+}
