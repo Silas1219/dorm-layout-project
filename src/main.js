@@ -4,8 +4,8 @@ import { createRoom } from './scene/room.js';
 import { renderFurniture } from './scene/furniture3D.js';
 import sampleLayout from '../sample-layout.json';
 import { validateLayout } from './algorithms/validateLayout.js';
-const layout = structuredClone(sampleLayout);
 
+const layout = structuredClone(sampleLayout);
 
 const furniturePresets = {
   bed: { label: 'Bed', width: 1, depth: 2, height: 0.5 },
@@ -46,6 +46,31 @@ styles.textContent = `
 
   .furniture-panel input {
     width: 80px;
+  }
+
+  .layout-check {
+    display: block;
+    border-top: 1px solid #ddd;
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+
+  .layout-check h2 {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .layout-check p {
+    margin: 8px 0;
+  }
+
+  .layout-check[data-valid="true"] .layout-status {
+    color: #176342;
+  }
+
+  .layout-check[data-valid="false"] .layout-status,
+  .furniture-items [data-conflict="true"] > span {
+    color: #a32222;
   }
 
   .scene-viewport {
@@ -108,7 +133,7 @@ const furniturePanel = document.createElement('aside');
 furniturePanel.className = 'furniture-panel';
 furniturePanel.innerHTML = `
   <strong>Furniture List</strong>
-  <ul></ul>
+  <ul class="furniture-items"></ul>
 
   <form>
     <label>
@@ -134,9 +159,20 @@ furniturePanel.innerHTML = `
     <button type="submit">Add furniture</button>
     <button type="button" hidden>Cancel edit</button>
   </form>
+
+  <section class="layout-check" aria-labelledby="layout-check-title">
+    <h2 id="layout-check-title">Layout Check</h2>
+    <p class="layout-status" role="status"></p>
+    <p class="conflict-summary"></p>
+    <ul class="conflict-details" hidden></ul>
+  </section>
 `;
 
-const list = furniturePanel.querySelector('ul');
+const list = furniturePanel.querySelector('.furniture-items');
+const layoutCheck = furniturePanel.querySelector('.layout-check');
+const layoutStatus = furniturePanel.querySelector('.layout-status');
+const conflictSummary = furniturePanel.querySelector('.conflict-summary');
+const conflictDetails = furniturePanel.querySelector('.conflict-details');
 const form = furniturePanel.querySelector('form');
 const typeSelect = form.elements.namedItem('furnitureType');
 const submitButton = form.querySelector('button[type="submit"]');
@@ -183,22 +219,55 @@ function finishEditing() {
   fillDimensions(furniturePresets[typeSelect.value]);
 }
 
-function refreshFurniture() {
-    const validationResult = validateLayout(layout);
+function describeConflict(conflict) {
+  const [firstId, secondId] = conflict.furnitureIds;
 
-    renderFurniture(
-        scene,
-        layout.furniture,
-        validationResult.conflictIds
-    );
+  switch (conflict.type) {
+    case 'furniture-overlap':
+      return `Furniture overlap: ${firstId} and ${secondId}.`;
+    case 'out-of-bounds':
+      return `Outside room: ${firstId} (${conflict.sides.join(', ')}).`;
+    case 'corridor-occupied':
+      return `Corridor occupied: ${firstId} blocks ${conflict.corridorIds.join(', ')}.`;
+    default:
+      return `Conflict involving ${conflict.furnitureIds.join(', ')}.`;
+  }
+}
 
-    console.log("Validation Result:", validationResult);
-    console.table(validationResult.summary);
+function renderLayoutCheck({ isValid, summary, allConflicts }) {
+  layoutCheck.dataset.valid = String(isValid);
+  layoutStatus.textContent = isValid
+    ? 'Layout valid. No conflicts.'
+    : `Layout has conflicts (${summary.totalConflicts}).`;
 
-    list.replaceChildren();
+  conflictSummary.textContent =
+    `Overlaps: ${summary.collisionCount} · ` +
+    `Outside room: ${summary.boundaryViolationCount} · ` +
+    `Corridor: ${summary.corridorViolationCount} · ` +
+    `Affected furniture: ${summary.conflictingFurnitureCount}`;
 
-    for (const item of layout.furniture) {
+  const details = allConflicts.map((conflict) => {
     const row = document.createElement('li');
+    row.textContent = describeConflict(conflict);
+    return row;
+  });
+
+  conflictDetails.replaceChildren(...details);
+  conflictDetails.hidden = details.length === 0;
+}
+
+function refreshFurniture() {
+  const result = validateLayout(layout);
+  renderFurniture(scene, layout.furniture, result.conflictIds);
+  renderLayoutCheck(result);
+
+  const conflictingIds = new Set(result.conflictIds);
+  list.replaceChildren();
+
+  for (const item of layout.furniture) {
+    const row = document.createElement('li');
+
+    row.dataset.conflict = String(conflictingIds.has(item.id));
 
     const label = document.createElement('span');
     label.textContent =
